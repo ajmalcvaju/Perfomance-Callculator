@@ -40,7 +40,7 @@ export default function App() {
   }, [userName])
 
   const totals = useMemo(() => {
-    const eduport = data.eduportAccepts * 500 + data.eduportRejections * -5
+    const eduport = data.eduportAccepts * 500 + data.eduportRejections * 5
     const calls = data.offlineRejections * 125 + data.onlineRejections * 50
     const study = data.studyHours * 200
     const interviews = data.interviews * 2000
@@ -115,7 +115,7 @@ export default function App() {
               <PerformanceInput
                 title="Eduport Work"
                 fields={[
-                  { key: 'eduportRejections', label: 'Rejections', step: 1, value: data.eduportRejections, amount: -5 },
+                  { key: 'eduportRejections', label: 'Rejections', step: 1, value: data.eduportRejections, amount: 5 },
                   { key: 'eduportAccepts', label: 'Accepts', step: 1, value: data.eduportAccepts, amount: 500 }
                 ]}
                 onChange={onChangeField}
