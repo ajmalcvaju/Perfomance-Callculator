@@ -59,3 +59,29 @@ export function getDaysInRange(startDate, endDate) {
   })
   return result
 }
+
+const LEADS_KEY = 'mpt:leads'
+
+export function loadLeads() {
+  try {
+    const raw = localStorage.getItem(LEADS_KEY)
+    return raw ? JSON.parse(raw) : []
+  } catch {
+    return []
+  }
+}
+
+export function saveLeads(leads) {
+  localStorage.setItem(LEADS_KEY, JSON.stringify(leads))
+}
+
+export function addLead(lead) {
+  const leads = loadLeads()
+  leads.push({ ...lead, id: Date.now() })
+  saveLeads(leads)
+}
+
+export function deleteLead(id) {
+  const leads = loadLeads().filter(l => l.id !== id)
+  saveLeads(leads)
+}
