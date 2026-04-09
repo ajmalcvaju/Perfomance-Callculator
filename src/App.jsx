@@ -6,6 +6,7 @@ import PerformanceInput from './components/PerformanceInput'
 import ScoreCard from './components/ScoreCard'
 import CalendarView from './components/CalendarView'
 import ProgressBar from './components/ProgressBar'
+import StatsDashboard from './components/StatsDashboard'
 import { loadDay, saveDay, getTodayKey, getAllDays, resetDay } from './utils/storage'
 import { formatCurrency, tierForScore, quoteForScore } from './utils/format'
 
@@ -43,7 +44,7 @@ export default function App() {
     const eduport = data.eduportAccepts * 500 + data.eduportRejections * 5
     const calls = data.offlineRejections * 125 + data.onlineRejections * 50
     const study = data.studyHours * 200
-    const interviews = data.interviews * 2000
+    const interviews = data.interviews * 20
     const total = eduport + calls + study + interviews
     return { eduport, calls, study, interviews, total }
   }, [data])
@@ -136,9 +137,9 @@ export default function App() {
                 onChange={onChangeField}
               />
               <PerformanceInput
-                title="Interviews"
+                title="Interviews Apply"
                 fields={[
-                  { key: 'interviews', label: 'Count', step: 1, value: data.interviews, amount: 2000 }
+                  { key: 'interviews', label: 'Count', step: 1, value: data.interviews, amount: 20 }
                 ]}
                 onChange={onChangeField}
               />
@@ -165,6 +166,14 @@ export default function App() {
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="card p-6 gradient-bg"
+        >
+          <StatsDashboard selectedDate={selectedDate} />
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

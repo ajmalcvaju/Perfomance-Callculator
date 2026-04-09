@@ -48,3 +48,14 @@ export function getAllDays() {
   const map = loadMap()
   return map
 }
+
+export function getDaysInRange(startDate, endDate) {
+  const map = loadMap()
+  const result = {}
+  Object.keys(map).forEach(key => {
+    if (key >= startDate && key <= endDate) {
+      result[key] = map[key]
+    }
+  })
+  return result
+}

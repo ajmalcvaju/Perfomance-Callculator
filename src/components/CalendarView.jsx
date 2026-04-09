@@ -7,10 +7,10 @@ function scoreForDate(d) {
   const key = keyFromDate(d)
   const saved = loadDay(key)
   if (!saved) return 0
-  const eduport = (saved.eduportAccepts || 0) * 500 + (saved.eduportRejections || 0) * 5
+  const eduport = (saved.eduportAccepts || 0) * 500 - (saved.eduportRejections || 0) * 5
   const calls = (saved.offlineRejections || 0) * 125 + (saved.onlineRejections || 0) * 50
   const study = (saved.studyHours || 0) * 200
-  const interviews = (saved.interviews || 0) * 2000
+  const interviews = (saved.interviews || 0) * 20
   return eduport + calls + study + interviews
 }
 
