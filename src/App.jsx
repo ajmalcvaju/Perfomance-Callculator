@@ -8,6 +8,7 @@ import CalendarView from './components/CalendarView'
 import ProgressBar from './components/ProgressBar'
 import StatsDashboard from './components/StatsDashboard'
 import LeadsManager from './components/LeadsManager'
+import TaskManager from './components/TaskManager'
 import { loadDay, saveDay, getTodayKey, getAllDays, resetDay } from './utils/storage'
 import { formatCurrency, tierForScore, quoteForScore } from './utils/format'
 
@@ -182,6 +183,17 @@ export default function App() {
           className="card p-6 gradient-bg"
         >
           <LeadsManager />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="card p-6 gradient-bg"
+        >
+          <TaskManager 
+            tasks={data.tasks}
+            onTasksChange={(tasks) => onChangeField('tasks', tasks)}
+          />
         </motion.div>
 
         <motion.div
